@@ -32,19 +32,23 @@ namespace ProyectoFinal_DCU
         private void BTNAgregaR_Click(object sender, EventArgs e)
         {
             Conexion.Conectar();
-            string insertar = "Insert into estudiante (Id,Nombre,Matricula,Correo_Electronico,Telefono) values (@Id,@Nombre,@Matricula,@Correo_Electronico,@Telefono)";
+            string insertar = "Insert into estudiante (Id, Nombre, Matricula, Correo_Electronico, Telefono, Imagen) values (@Id, @Nombre, @Matricula, @Correo_Electronico, @Telefono, @Imagen)";
             SqlCommand cmd1 = new SqlCommand(insertar, Conexion.Conectar());
             cmd1.Parameters.AddWithValue("@Id", idtxt.Text);
             cmd1.Parameters.AddWithValue("@Nombre", Nombretxt.Text);
-            cmd1.Parameters.AddWithValue("@Correo_Electronico ", correotxt.Text);
+            cmd1.Parameters.AddWithValue("@Correo_Electronico", correotxt.Text);
             cmd1.Parameters.AddWithValue("@Matricula", matriculatxt.Text);
             cmd1.Parameters.AddWithValue("@Telefono", numtxt.Text);
+
+            byte[] imageData = ImageToByteArray(pictureBoxImagen.Image);
+            cmd1.Parameters.AddWithValue("@Imagen", imageData);
+
             cmd1.ExecuteNonQuery();
 
-            MessageBox.Show("Los dataos se han agregado exictosamente ");
+            MessageBox.Show("Los datos se han agregado exitosamente");
             dataGridView1.DataSource = llenarGrid();
-
         }
+
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             try
@@ -73,6 +77,11 @@ namespace ProyectoFinal_DCU
             cmd2.Parameters.AddWithValue("@Correo_Electronico ", correotxt.Text);
             cmd2.Parameters.AddWithValue("@Matricula", matriculatxt.Text);
             cmd2.Parameters.AddWithValue("@Telefono", numtxt.Text);
+            cmd2.Parameters.AddWithValue("@Id", idtxt.Text);
+
+            byte[] imageData = ImageToByteArray(pictureBoxImagen.Image);
+            cmd2.Parameters.AddWithValue("@Imagen", imageData);
+
             cmd2.ExecuteNonQuery();
 
             MessageBox.Show("Los dataos se han Actualizado exictosamente ");
@@ -99,7 +108,36 @@ namespace ProyectoFinal_DCU
             correotxt.Clear();
             matriculatxt.Clear();
             numtxt.Clear();
+            pictureBoxImagen.Image = null;
+        }
 
+        private byte[] ImageToByteArray(Image image)
+        {
+            using (MemoryStream memoryStream = new MemoryStream())
+            {
+                image.Save(memoryStream, System.Drawing.Imaging.ImageFormat.Jpeg);
+                return memoryStream.ToArray();
+            }
+        }
+
+        private void Imagen_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog openFileDialog = new OpenFileDialog())
+            {
+                openFileDialog.Filter = "Archivos de imagen|*.jpg;*.jpeg;*.png;*.gif;*.bmp";
+                if (openFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    string selectedImagePath = openFileDialog.FileName;
+                    pictureBoxImagen.Image = Image.FromFile(selectedImagePath);
+                }
+            }
+        }
+
+        private void B_ID_Click(object sender, EventArgs e)
+        {
+            BusquedasId busqueda = new BusquedasId();
+            busqueda.ShowDialog();
         }
     }
 }
+

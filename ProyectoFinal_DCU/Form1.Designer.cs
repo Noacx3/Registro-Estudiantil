@@ -43,7 +43,12 @@
             label4 = new Label();
             idtxt = new TextBox();
             label5 = new Label();
+            pictureBoxImagen = new PictureBox();
+            openFileDialog1 = new OpenFileDialog();
+            Imagen = new Button();
+            B_ID = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxImagen).BeginInit();
             SuspendLayout();
             // 
             // dataGridView1
@@ -108,7 +113,7 @@
             // 
             // button2
             // 
-            button2.Location = new Point(373, 639);
+            button2.Location = new Point(339, 638);
             button2.Name = "button2";
             button2.Size = new Size(112, 34);
             button2.TabIndex = 7;
@@ -118,7 +123,7 @@
             // 
             // button3
             // 
-            button3.Location = new Point(576, 639);
+            button3.Location = new Point(497, 638);
             button3.Name = "button3";
             button3.Size = new Size(112, 34);
             button3.TabIndex = 8;
@@ -178,11 +183,47 @@
             label5.TabIndex = 14;
             label5.Text = "Id";
             // 
+            // pictureBoxImagen
+            // 
+            pictureBoxImagen.Location = new Point(844, 267);
+            pictureBoxImagen.Name = "pictureBoxImagen";
+            pictureBoxImagen.Size = new Size(274, 262);
+            pictureBoxImagen.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBoxImagen.TabIndex = 15;
+            pictureBoxImagen.TabStop = false;
+            // 
+            // openFileDialog1
+            // 
+            openFileDialog1.FileName = "openFileDialog1";
+            // 
+            // Imagen
+            // 
+            Imagen.Location = new Point(940, 566);
+            Imagen.Name = "Imagen";
+            Imagen.Size = new Size(112, 74);
+            Imagen.TabIndex = 16;
+            Imagen.Text = "Agregar Imagen";
+            Imagen.UseVisualStyleBackColor = true;
+            Imagen.Click += Imagen_Click;
+            // 
+            // B_ID
+            // 
+            B_ID.Location = new Point(661, 638);
+            B_ID.Name = "B_ID";
+            B_ID.Size = new Size(112, 34);
+            B_ID.TabIndex = 17;
+            B_ID.Text = "Busqueda por Id";
+            B_ID.UseVisualStyleBackColor = true;
+            B_ID.Click += B_ID_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 684);
+            ClientSize = new Size(1166, 684);
+            Controls.Add(B_ID);
+            Controls.Add(Imagen);
+            Controls.Add(pictureBoxImagen);
             Controls.Add(label5);
             Controls.Add(idtxt);
             Controls.Add(label4);
@@ -202,6 +243,7 @@
             Text = "Form1";
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxImagen).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -223,5 +265,9 @@
         private Label label4;
         private TextBox idtxt;
         private Label label5;
+        private PictureBox pictureBoxImagen;
+        private OpenFileDialog openFileDialog1;
+        private Button Imagen;
+        private Button B_ID;
     }
 }
